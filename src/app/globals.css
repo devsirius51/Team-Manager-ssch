@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Light theme */
+:root {
+  --surface: #f4f6fa;
+  --surface-elevated: #ffffff;
+  --surface-muted: #eef1f6;
+  --surface-subtle: #e2e8f0;
+  --content: #0f172a;
+  --content-secondary: #334155;
+  --content-muted: #64748b;
+  --content-subtle: #94a3b8;
+  --border: #dce3ed;
+  --border-muted: #eef1f6;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-muted: #dbeafe;
+  --primary-foreground: #ffffff;
+  --sidebar: #0f172a;
+  --sidebar-border: #1e293b;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-muted: #64748b;
+  --sidebar-active: #2563eb;
+  --info-bg: #eff6ff;
+  --info-border: #bfdbfe;
+  --info-text: #1e3a8a;
+  --warning-bg: #fffbeb;
+  --warning-border: #fde68a;
+  --warning-text: #92400e;
+  --success-bg: #ecfdf5;
+  --success-text: #047857;
+  --danger-bg: #fef2f2;
+  --danger-text: #b91c1c;
+  --overlay: rgb(0 0 0 / 0.45);
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+}
+
+/* Dark theme (default) */
+.dark {
+  --surface: #0a0e17;
+  --surface-elevated: #111827;
+  --surface-muted: #1a2332;
+  --surface-subtle: #243044;
+  --content: #f1f5f9;
+  --content-secondary: #cbd5e1;
+  --content-muted: #94a3b8;
+  --content-subtle: #64748b;
+  --border: #1e293b;
+  --border-muted: #172033;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --primary-muted: #1e3a5f;
+  --primary-foreground: #ffffff;
+  --sidebar: #070b14;
+  --sidebar-border: #151c28;
+  --sidebar-text: #cbd5e1;
+  --sidebar-text-muted: #64748b;
+  --sidebar-active: #3b82f6;
+  --info-bg: #0f1c33;
+  --info-border: #1e3a5f;
+  --info-text: #93c5fd;
+  --warning-bg: #2a1f0a;
+  --warning-border: #78350f;
+  --warning-text: #fcd34d;
+  --success-bg: #052e1a;
+  --success-text: #6ee7b7;
+  --danger-bg: #2a0a0a;
+  --danger-text: #fca5a5;
+  --overlay: rgb(0 0 0 / 0.65);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-muted: var(--surface-muted);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-content: var(--content);
+  --color-content-secondary: var(--content-secondary);
+  --color-content-muted: var(--content-muted);
+  --color-content-subtle: var(--content-subtle);
+  --color-border: var(--border);
+  --color-border-muted: var(--border-muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-muted: var(--primary-muted);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-text: var(--sidebar-text);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--surface);
+  color: var(--content);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@layer components {
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-content-secondary;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-content outline-none transition-colors placeholder:text-content-subtle focus:border-primary focus:ring-2 focus:ring-primary/30;
+  }
+
+  .field-select {
+    @apply rounded-lg border border-border bg-surface-elevated px-3 py-2 text-sm text-content outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30;
+  }
+
+  .alert-info {
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
+    color: var(--info-text);
+  }
+
+  .alert-warning {
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+    color: var(--warning-text);
+  }
+}

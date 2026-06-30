@@ -1,0 +1,52 @@
+{
+  "name": "web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "eslint",
+    "seed:users": "tsx scripts/seed-auth-users.ts",
+    "db:link": "supabase link",
+    "db:push": "supabase db push",
+    "db:reset": "supabase db reset",
+    "db:status": "supabase migration list",
+    "db:migration:new": "supabase migration new",
+    "db:setup": "npm run db:push && npm run seed:users",
+    "db:types": "supabase gen types typescript --linked > src/types/database.ts",
+    "seed:domain": "tsx scripts/seed-domain.ts"
+  },
+  "dependencies": {
+    "@fontsource/carlito": "^5.2.7",
+    "@fontsource/source-sans-3": "^5.2.8",
+    "@fontsource/source-serif-4": "^5.2.9",
+    "@fontsource/tinos": "^5.2.7",
+    "@sparticuz/chromium-min": "^149.0.0",
+    "@supabase/ssr": "^0.12.0",
+    "@supabase/supabase-js": "^2.108.2",
+    "clsx": "^2.1.1",
+    "html-to-docx": "^1.8.0",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.21.0",
+    "next": "16.2.9",
+    "puppeteer-core": "^25.2.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^17.4.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "puppeteer": "^25.2.1",
+    "supabase": "^2.72.8",
+    "tailwindcss": "^4",
+    "tsx": "^4.22.4",
+    "typescript": "^5"
+  }
+}

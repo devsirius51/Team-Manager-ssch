@@ -1,0 +1,3 @@
+-- SQL seed is disabled for auth users (created via Admin API).
+-- After migrations, run from repo root:
+--   npm run seed:users
